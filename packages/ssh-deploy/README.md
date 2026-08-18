@@ -33,7 +33,7 @@ import { deployToWindowsServer } from 'ares-ssh-deploy';
 const buildConfig = {
   build: true,                                          // 是否构建项目
   mode: 'production',                                   // 构建模式
-  projectDir: 'C:\\workspace\\webstormProjects\\test\\' // 项目目录
+  projectDir: 'D:\\workspace\\webstormProjects\\test\\' // 项目目录
 };
 
 // 服务器配置
@@ -42,7 +42,7 @@ const targetConfig = {
   port: 22,
   username: 'username',
   password: 'password',
-  localDeployDir: 'C:\\deploy_static\\deploy-tool-test\\',           // 本地待部署目录
+  localDeployDir: 'D:\\deploy_static\\deploy-tool-test\\',           // 本地待部署目录
   remoteDir: 'D:\\nginx-1.20.2\\html\\deploy-tool-test\\',           // 远程目标目录
   remoteDirTemp: 'D:\\nginx-1.20.2\\html\\deploy-tool-test-temp\\'   // 远程临时目录
 };
@@ -63,7 +63,7 @@ import {deployToLinuxBastionInternalServer} from 'ares-ssh-deploy';
 const buildConfig = {
 	build: true,                                          // 是否构建项目
 	mode: 'production',                                   // 构建模式
-	projectDir: 'C:\\workspace\\webstormProjects\\test\\' // 项目目录
+	projectDir: 'D:\\workspace\\webstormProjects\\test\\' // 项目目录
 };
 // 堡垒机配置
 const bastionConfig = {
@@ -78,7 +78,7 @@ const targetConfig = {
 	port: 22,
 	username: 'target-user',
 	password: 'target-password',
-	localDeployDir: 'C:\\deploy_static\\deploy-tool-test\\',              // 本地待部署目录
+	localDeployDir: 'D:\\deploy_static\\deploy-tool-test\\',              // 本地待部署目录
 	remoteDir: '/usr/share/nginx/html/deploy-tool-test/',                 // 远程部署目录
 	remoteDirTemp: '/usr/share/nginx/html/deploy-tool-test-temp/',        // 远程临时目录
 	remoteBackupDir: '/usr/share/nginx/deploy-tool-test-backup/',         // 远程备份目录
@@ -138,13 +138,13 @@ BUILD_PROJECT=false
 BUILD_MODE=test
 
 # 项目目录
-PROJECT_DIR=C:\\workspace\\webstormProjects\\test\\
+PROJECT_DIR=D:\\workspace\\webstormProjects\\test\\
 
 # 本地待部署目录
-LOCAL_DEPLOY_DIR=C:\\deploy_static\\deploy-tool-test\\
+LOCAL_DEPLOY_DIR=D:\\deploy_static\\deploy-tool-test\\
 
 # 本地下载目录
-LOCAL_DOWNLOAD_DIR=C:\\Users\\ares\\Downloads\\deploy-tool-test\\
+LOCAL_DOWNLOAD_DIR=D:\\download\\deploy-tool-test\\
 
 # 堡垒机SSH配置
 BASTION_SSH_HOST=bastion-host.com
@@ -184,13 +184,13 @@ BUILD_PROJECT=false
 BUILD_MODE=test
 
 # 项目目录
-PROJECT_DIR=C:\\workspace\\webstormProjects\\test\\
+PROJECT_DIR=D:\\workspace\\webstormProjects\\test\\
 
 # 本地待部署目录
-LOCAL_DEPLOY_DIR=C:\\deploy_static\\deploy-tool-test\\
+LOCAL_DEPLOY_DIR=D:\\deploy_static\\deploy-tool-test\\
 
 # 本地下载目录
-LOCAL_DOWNLOAD_DIR=C:\\Users\\ares\\Downloads\\deploy-tool-test\\
+LOCAL_DOWNLOAD_DIR=D:\\download\\deploy-tool-test\\
 
 # 目标SSH配置
 TARGET_SSH_HOST=192.168.1.158
