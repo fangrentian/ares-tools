@@ -1,6 +1,6 @@
 declare class StyledLogger {
     #private;
-    constructor(styleConfig?: {});
+    constructor(styleConfig?: {}, beforeLog?: any, afterLog?: any);
     /**
      * @author: ares
      * @date: 2026/1/16 上午11:19

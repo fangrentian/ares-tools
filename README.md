@@ -18,6 +18,18 @@ pnpm login
 pnpm login --registry=https://registry.npmjs.org/
 ```
 
+> 如果配置的 `registry` 不是 `https://registry.npmjs.org/` , 比如当前配置的是 `https://registry.npmmirror.com/` , 可以先切换到 `https://registry.npmjs.org/` , 操作完成后切换回原来的 `registry`; 参照如下命令:
+
+# 切换到官方 registry（发布前建议切换）
+```bash
+pnpm config set registry https://registry.npmjs.org/
+```
+
+# 切换回国内镜像（发布后可切回）
+```bash
+pnpm config set registry https://registry.npmmirror.com/
+```
+
 > **提示**：登录成功后可使用 `pnpm whoami` 验证当前登录状态。
 
 **步骤 2：检查包状态**
@@ -40,14 +52,15 @@ pnpm changeset
 
 1. **选择要发布的包**（使用空格键选择，回车确认）
 
-2. **选择版本更新类型**（使用方向键 ↑↓ 选择，回车确认）：
+2. **选择版本更新类型**（使用方向键 ↑↓ 选择包，回车确认, 不选择包直接回车会依次选择`major`->`minor`->`patch`）：
    - `major` - 主版本号（不兼容的 API 修改）
    - `minor` - 次版本号（向下兼容的功能性新增）
    - `patch` - 修订号（向下兼容的问题修正）
 
 3. **填写变更说明**：用简短的文字描述本次修改的内容
+4. 确认操作(会提示:  `Is this your desired changeset? (Y/n) · true`)
 
-创建完成后，会在 `.changeset/` 目录下生成一个 Markdown 文件，例如：
+确认创建完成后，会在 `.changeset/` 目录下生成一个 Markdown 文件，例如：
 
 ```markdown
 ---
@@ -59,19 +72,7 @@ pnpm changeset
 - 修复 xxx 问题
 ```
 
-#### 2. 提交代码
-
-将 changeset 文件和代码修改一起提交：
-
-```bash
-git add .
-git commit -m "feat: 添加新功能"
-git push
-```
-
-> **提示**：提交代码的时机是灵活的。你可以先提交代码再创建 changeset，也可以一起提交。核心原则是 changeset 文件需要和代码一起存在于仓库中。
-
-#### 3. 版本更新
+#### 2. 版本更新
 
 当准备发布时，运行版本更新命令：
 
@@ -84,7 +85,19 @@ pnpm changeset version
 - 自动生成或更新各包的 `CHANGELOG.md` 变更日志
 - 删除已应用的 changeset 文件
 
-> **注意**：此步骤必须在提交代码之后、发布之前执行。
+> **注意**：此步骤必须在发布之前执行。
+
+#### 3. 提交代码
+
+将 changeset 文件和代码修改一起提交：
+
+```bash
+git add .
+git commit -m "feat: 添加新功能"
+git push
+```
+
+> **提示**：提交代码的时机是灵活的。你可以先提交代码再创建 changeset，也可以一起提交。
 
 #### 4. 发布到 npm
 

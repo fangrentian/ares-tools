@@ -12,6 +12,8 @@
 - 🔄 **覆盖/恢复原始控制台** - 可以覆盖原生 `console` 方法并在需要时恢复
 - 🛠️ **可定制样式** - 支持自定义各种日志类型的样式
 - 💡 **提示文本** - 支持在日志中添加特殊标记的提示文本（以 `##` 开头）
+- 🌐 **跨环境支持** - 自动检测浏览器和 Node.js 环境，适配不同的输出格式
+- ⚡ **生命周期钩子** - 支持在日志输出前后执行自定义回调函数
 
 ## 安装
 
@@ -38,6 +40,30 @@ logger.debug('这是一个调试日志');
 // 使用提示文本（以 ## 开头的字符串会被特殊处理）
 logger.success('##操作完成', '其他参数...');
 ```
+
+### 使用生命周期钩子
+
+```typescript
+import { StyledLogger } from 'ares-styled-logger';
+
+// 定义日志输出前后的回调函数，会接收到日志的实际参数
+const beforeLog = (...args) => {
+  // 可以执行一些预处理逻辑，如性能计时开始
+  performance.mark('log-start');
+};
+
+const afterLog = (...args) => {
+  // 可以执行一些后处理逻辑，如性能计时结束
+  performance.mark('log-end');
+  performance.measure('log-duration', 'log-start', 'log-end');
+};
+
+// 创建实例时传入回调函数
+const logger = new StyledLogger({}, beforeLog, afterLog);
+logger.log('这条日志会触发 beforeLog 和 afterLog 回调');
+```
+
+**注意：** `error` 类型的日志不会触发 `beforeLog` 和 `afterLog` 回调，以避免在错误场景下产生不必要的副作用。
 
 ### 覆盖原生控制台
 
@@ -133,6 +159,23 @@ const customStyleConfig = {
 const logger = new StyledLogger(customStyleConfig);
 ```
 
+### 跨环境支持
+
+StyledLogger 会自动检测运行环境，并适配不同的输出格式：
+
+- **浏览器环境**：使用 CSS 样式格式化输出，支持丰富的颜色和样式
+- **Node.js 环境**：使用纯文本输出，保留图标、时间戳和调用位置信息
+
+```typescript
+import { StyledLogger } from 'ares-styled-logger';
+
+const logger = new StyledLogger();
+
+// 在浏览器中会显示带样式的日志
+// 在 Node.js 中会显示纯文本格式
+logger.log('自动适配环境的日志输出');
+```
+
 ### 深度合并配置
 
 当应用自定义样式配置时，系统会使用深度合并算法来融合默认配置和自定义配置，这意味着你只需要提供需要更改的部分即可，不需要覆盖整个配置对象。
@@ -148,6 +191,18 @@ const partialConfig = {
 
 const logger = new StyledLogger(partialConfig);
 ```
+
+## 构造函数
+
+```typescript
+new StyledLogger(styleConfig?: object, beforeLog?: Function, afterLog?: Function)
+```
+
+**参数说明：**
+
+- `styleConfig` (可选) - 自定义样式配置对象，会与默认配置进行深度合并
+- `beforeLog` (可选) - 日志输出前执行的回调函数，接收日志的所有参数作为入参。注意：`error` 类型日志不会触发此回调
+- `afterLog` (可选) - 日志输出后执行的回调函数，接收日志的所有参数作为入参。注意：`error` 类型日志不会触发此回调
 
 ## 日志类型
 
