@@ -1,0 +1,1 @@
+"use strict";Object.defineProperty(exports,"__esModule",{value:!0});const element=require("./element.cjs"),config=require("../config.cjs"),locale=require("../locale/locale.cjs");class i extends element.Element{constructor(e,t=""){super("div",`${config.cssPrefix}-button ${t}`),this.child(locale.t(`button.${e}`))}}exports.default=i;

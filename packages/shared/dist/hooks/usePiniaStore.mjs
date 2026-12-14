@@ -1,0 +1,1 @@
+import{createPinia as s}from"pinia";import{createPersistedState as i}from"pinia-plugin-persistedstate";const e=s(),a=(t,r)=>(e.use(i({key:o=>`__${r}__${o}__`})),t.use(e),e);export{e as store,a as usePiniaStoreForVue};

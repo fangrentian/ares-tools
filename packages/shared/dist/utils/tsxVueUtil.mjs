@@ -1,0 +1,1 @@
+const l=(t,n="default",r)=>{if(!t||!Reflect.has(t,n))return null;if(typeof t[n]!="function")return console.error(`${n} is not a function!`),null;const o=t[n];return o?o(r):null};export{l as getVueSlot};

@@ -1,0 +1,1 @@
+import{ref as u,watch as c}from"vue";import{useI18n as f}from"./useI18n.mjs";const a=(e,r,o)=>{const{t:p}=f(),n=typeof o=="function"?o:p,i=n("app.title")||(r?r.title:"ares"),m=u(e?`${i} - ${n(e)}`:i);return c(m,(t,s)=>{typeof t=="string"&&t!==s&&document&&(document.title=t)},{immediate:!0}),m};export{a as useTitle};

@@ -1,0 +1,1 @@
+"use strict";const vueTypes=require("vue-types"),n=vueTypes.createTypes({func:void 0,bool:void 0,string:void 0,number:void 0,object:void 0,integer:void 0});class propTypes extends n{static get style(){return vueTypes.toValidableType("style",{type:[String,Object]})}}exports.propTypes=propTypes;

@@ -1,0 +1,1 @@
+import{createTypes as e,toValidableType as t}from"vue-types";const o=e({func:void 0,bool:void 0,string:void 0,number:void 0,object:void 0,integer:void 0});class i extends o{static get style(){return t("style",{type:[String,Object]})}}export{i as propTypes};

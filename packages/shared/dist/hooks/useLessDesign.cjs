@@ -1,0 +1,1 @@
+"use strict";const config_constant_index=require("../config/constant/index.cjs"),useLessDesign=(s={namespace:config_constant_index.NAME_SPACE})=>{const e=s;return{variables:e,getPrefixCls:n=>`${e.namespace}-${n}`}};exports.useLessDesign=useLessDesign;

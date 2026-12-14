@@ -1,0 +1,1 @@
+"use strict";const vue=require("vue"),core=require("@vueuse/core"),useLoadMore=()=>{const e=vue.ref(!1),r=vue.ref(!1);return{loading:e,finished:r,useScroll:(o,s=10,n)=>{const{reset:t}=core.useInfiniteScroll(o,n,{distance:s,canLoadMore:()=>!e&&!r});return t}}};exports.useLoadMore=useLoadMore;

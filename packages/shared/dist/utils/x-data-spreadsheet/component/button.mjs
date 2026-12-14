@@ -1,0 +1,1 @@
+import{Element as r}from"./element.mjs";import{cssPrefix as s}from"../config.mjs";import{t as i}from"../locale/locale.mjs";class e extends r{constructor(t,o=""){super("div",`${s}-button ${o}`),this.child(i(`button.${t}`))}}export{e as default};

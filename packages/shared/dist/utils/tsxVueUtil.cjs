@@ -1,0 +1,1 @@
+"use strict";const getVueSlot=(t,e="default",r)=>{if(!t||!Reflect.has(t,e))return null;if(typeof t[e]!="function")return console.error(`${e} is not a function!`),null;const o=t[e];return o?o(r):null};exports.getVueSlot=getVueSlot;

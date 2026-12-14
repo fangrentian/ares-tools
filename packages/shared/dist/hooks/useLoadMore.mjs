@@ -1,0 +1,1 @@
+import{ref as r}from"vue";import{useInfiniteScroll as l}from"@vueuse/core";const a=()=>{const e=r(!1),o=r(!1);return{loading:e,finished:o,useScroll:(n,s=10,t)=>{const{reset:i}=l(n,t,{distance:s,canLoadMore:()=>!e&&!o});return i}}};export{a as useLoadMore};

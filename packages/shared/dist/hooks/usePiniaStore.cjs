@@ -1,0 +1,1 @@
+"use strict";const pinia=require("pinia"),piniaPluginPersistedstate=require("pinia-plugin-persistedstate"),e=pinia.createPinia(),usePiniaStoreForVue=(i,t)=>(e.use(piniaPluginPersistedstate.createPersistedState({key:s=>`__${t}__${s}__`})),i.use(e),e);exports.store=e,exports.usePiniaStoreForVue=usePiniaStoreForVue;

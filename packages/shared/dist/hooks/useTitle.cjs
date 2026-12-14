@@ -1,0 +1,1 @@
+"use strict";const vue=require("vue"),useI18n=require("./useI18n.cjs"),useTitle=(t,s,u)=>{const{t:c}=useI18n.useI18n(),n=typeof u=="function"?u:c,r=n("app.title")||(s?s.title:"ares"),i=vue.ref(t?`${r} - ${n(t)}`:r);return vue.watch(i,(e,o)=>{typeof e=="string"&&e!==o&&document&&(document.title=e)},{immediate:!0}),i};exports.useTitle=useTitle;
