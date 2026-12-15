@@ -155,6 +155,54 @@ pnpm publish
 - [ ] **步骤 5**：检查 `package.json` 中的版本号正确
 - [ ] **步骤 6**：检查 `CHANGELOG.md` 已更新
 
+## 🗑️ 删除已发布的 npm 版本
+
+当误发布或需要移除某个历史版本时，可按以下流程操作。
+
+### 1. 确认版本状态
+
+删除前先查看线上已发布的版本及发布时间：
+
+```bash
+# 查看所有已发布版本
+npm view <包名> versions --json
+
+# 查看各版本发布时间（用于判断是否在 72 小时内）
+npm view <包名> time --json
+```
+
+### 2. 切换官方 registry 并登录
+
+删除操作必须在官方源上执行：
+
+```bash
+pnpm config set registry https://registry.npmjs.org/
+pnpm login
+```
+
+### 3. 删除指定版本（unpublish）
+
+```bash
+npm unpublish <包名>@<版本号>
+# 例如：npm unpublish ares-shared@0.0.0-stage
+```
+
+> **注意**：npm 的 `unpublish` 有严格限制：
+> - 版本发布超过 **72 小时** 后无法删除，会报错 `must be unpublished within 72 hours`；
+> - 版本若已被其他包依赖，无法删除；
+> - 若该版本是包的唯一版本，无法删除（npm 不允许把包删成空包）。
+
+### 4. 超时无法删除 → 使用废弃标记（deprecate）
+
+超过 72 小时后无法物理删除，应改用废弃标记：
+
+```bash
+npm deprecate <包名>@<版本号> "废弃原因"
+# 例如：npm deprecate ares-shared@0.0.0-stage "该版本为误发布的 stage 版本，请勿使用"
+```
+
+> **说明**：`deprecate` 不会真正删除版本，但会在用户安装该版本时显示警告，并在版本列表中标记为 deprecated。这是 npm 出于供应链安全考虑的设计。
+
 ## 🔧 Changesets 配置
 
 配置文件位于 [.changeset/config.json](.changeset/config.json)：
@@ -200,6 +248,12 @@ pnpm changeset publish
 
 # 检查包状态
 pnpm list -r --depth=0
+
+# 删除已发布的版本（pnpm 10.x 不支持，需用 npm；pnpm 11+ 可用 pnpm unpublish）
+npm unpublish <包名>@<版本号>
+
+# 废弃已发布的版本（超过 72 小时无法删除时使用；pnpm 11+ 可用 pnpm deprecate）
+npm deprecate <包名>@<版本号> "废弃原因"
 ```
 
 ## 🔄 pnpm 与 npm 命令对照
@@ -213,6 +267,8 @@ pnpm list -r --depth=0
 | 验证登录 | `pnpm whoami` | `npm whoami` | 功能相同 |
 | 更新版本 | `pnpm version patch` | `npm version patch` | 功能相同 |
 | 发布包 | `pnpm publish` | `npm publish` | 功能相同 |
+| 删除已发布版本 | `pnpm unpublish <包名>@<版本>`（需 pnpm 11+） | `npm unpublish <包名>@<版本>` | 发布 72 小时内且未被依赖才可删除 |
+| 废弃已发布版本 | `pnpm deprecate <包名>@<版本> "原因"`（需 pnpm 11+） | `npm deprecate <包名>@<版本> "原因"` | 超时无法删除时使用 |
 | 创建 changeset | `pnpm changeset` | ❌ 不支持 | changesets 专用命令 |
 | 版本更新 | `pnpm changeset version` | ❌ 不支持 | changesets 专用命令 |
 | 发布所有包 | `pnpm changeset publish` | ❌ 不支持 | changesets 专用命令 |
